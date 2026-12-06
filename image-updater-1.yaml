@@ -1,0 +1,24 @@
+
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+
+metadata:
+  name: nginx-image-updater
+  namespace: argocd
+
+spec:
+  writeBackConfig:
+    method: "git:secret:image-updater-git-ssh"
+    gitConfig:
+      repository: "git@github.com:Rizwan-Ksa/argocd-image-updater-lab.git"
+      branch: "main"
+      writeBackTarget: "kustomization:../../../my-app-base"
+
+  applicationRefs:
+    - namePattern: "image-updater-demo"
+
+      images:
+        - alias: nginx
+          imageName: nginx:1.x
+          commonUpdateSettings:
+            updateStrategy: semver
