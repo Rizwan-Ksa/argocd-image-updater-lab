@@ -7,3 +7,5 @@ resources:
 images:
   - name: nginx
     newTag: 1.31.10
+  - name: rizwanuddindev/argocd-image-updater-lab
+    newTag: "1.1"
