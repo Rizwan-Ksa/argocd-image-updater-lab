@@ -19,6 +19,7 @@ spec:
 
       images:
         - alias: nginx
-          imageName: nginx:1.x
+          imageName: rizwanuddindev/argocd-image-updater-lab:1.x
           commonUpdateSettings:
             updateStrategy: semver
+            pullSecret: pullsecret:argocd/dockerhub-secret
